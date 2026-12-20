@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汽车行业面板</title>
+<style>
+:root{color-scheme:light;--ink:#132540;--muted:#52647b;--line:#dce5ef;--blue:#245bbf;--teal:#07796e}
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:clamp(18px,4vw,48px)}header{border-bottom:1px solid #9cb2cc;padding-bottom:18px;margin-bottom:20px}
+h1{margin:2px 0 5px;font-size:clamp(29px,5vw,44px);line-height:1.16}h2{font-size:19px;margin:0 0 8px}
+p{margin:0}.meta,caption{color:var(--muted);font-size:14px}a{color:var(--blue)}
+.stats,.charts{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,1fr);margin-bottom:14px}.charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}.number{font-variant-numeric:tabular-nums;display:block;font-size:27px;font-weight:720;margin:4px 0}.up{color:#a12d37}.down{color:#11634d}
+.chart-row{display:grid;grid-template-columns:4.6rem minmax(0,1fr);align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.bars{display:grid;gap:5px}.series{display:grid;grid-template-columns:minmax(0,1fr) 3.7rem;align-items:center;gap:7px;font-variant-numeric:tabular-nums;font-size:14px}
+.track{height:11px;background:#eef3f9;border-radius:3px;overflow:hidden}.bar{display:block;height:100%;background:var(--blue);border-radius:3px}.second{background:var(--teal)}
+.legend{margin-bottom:10px;color:var(--muted);font-size:14px}.legend b{color:var(--blue)}.legend b:nth-of-type(2){color:var(--teal)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:650}ul{margin-bottom:0;padding-left:1.3em}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="meta">中国汽车工业协会 · 月度数据</p>
+    <h1>汽车行业面板</h1>
+    <p class="meta">2026 年 9–11 月 · 最新数据发布于 2026 年 12 月 10 日</p>
+  </header>
+  <section class="stats" aria-label="2026年11月主要指标">
+    <div class="card">汽车销量<strong class="number">309 万辆</strong><span class="down">同比 −9.9%</span></div>
+    <div class="card">新能源汽车销量<strong class="number">205 万辆</strong><span class="up">同比 +12.5%</span></div>
+    <div class="card">新能源汽车销量占比<strong class="number">66.4%</strong><span>环比 +2.1 个百分点</span></div>
+    <div class="card">汽车整车出口<strong class="number">103.2 万辆</strong><span class="up">同比 +41.8%</span></div>
+  </section>
+  <section class="charts" id="charts" aria-label="汽车行业月度图表"></section>
+  <details class="card">
+    <summary>数据来源</summary>
+    <p class="meta">工信部发布，中国汽车工业协会统计。图表均为当月值，新能源汽车销量占比采用公布值。</p>
+    <ul>
+      <li><a href="https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_3492082443a64ac589d25457aaf728e2.html" target="_blank" rel="noopener">2026 年 9 月汽车工业经济运行情况</a></li>
+      <li><a href="https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_e1b7c39634fb435a99ca42ff0e118197.html" target="_blank" rel="noopener">2026 年 10 月汽车工业经济运行情况</a></li>
+      <li><a href="https://wap.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html" target="_blank" rel="noopener">2026 年 11 月汽车工业经济运行情况</a></li>
+    </ul>
+  </details>
+</main>
+<script>
+const months = [
+  {period:"2026-09", production:299, sales:295.6, nevProduction:181.4, nevSales:182.3, share:61.6, exports:105.3, nevExports:57.1},
+  {period:"2026-10", production:306.3, sales:301.6, nevProduction:201.7, nevSales:194, share:64.3, exports:106.6, nevExports:60.6},
+  {period:"2026-11", production:317.2, sales:309, nevProduction:210.9, nevSales:205, share:66.4, exports:103.2, nevExports:56.2},
+];
+const charts = [
+  {title:"汽车产销", unit:"万辆", max:350, series:[["产量","production"],["销量","sales"]]},
+  {title:"新能源汽车产销", unit:"万辆", max:250, series:[["产量","nevProduction"],["销量","nevSales"]]},
+  {title:"新能源汽车销量占比", unit:"%", max:100, series:[["销量占比","share"]]},
+  {title:"整车出口", unit:"万辆", max:120, series:[["汽车整车","exports"],["其中新能源汽车","nevExports"]]},
+];
+document.querySelector("#charts").innerHTML = charts.map((chart, index) => `
+  <section class="card" aria-labelledby="chart-${index}">
+    <h2 id="chart-${index}">${chart.title}</h2>
+    <div class="legend" aria-hidden="true">${chart.series.map(([label]) => `<b>■</b> ${label}`).join("　")}　·　${chart.unit}</div>
+    ${months.map(month => `<div class="chart-row"><time datetime="${month.period}">${month.period}</time>
+      <div class="bars">${chart.series.map(([label, key], seriesIndex) => {
+        const value = month[key];
+        return `<div class="series" role="img" aria-label="${label} ${value} ${chart.unit}">
+          <span class="track"><span class="bar ${seriesIndex ? "second" : ""}" style="width:${100 * value / chart.max}%"></span></span>
+          <span aria-hidden="true">${value}${chart.unit === "%" ? "%" : ""}</span>
+        </div>`;
+      }).join("")}</div></div>`).join("")}
+  </section>`).join("");
+</script>
+</body>
+</html>
