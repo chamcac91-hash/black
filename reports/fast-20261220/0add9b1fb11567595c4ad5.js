@@ -1,0 +1,8 @@
+(()=>{
+const directory=document.querySelector('.report-phone-directory');if(directory){const media=matchMedia('(max-width:760px)');const sync=()=>directory.open=!media.matches;sync();media.addEventListener('change',sync);}
+function go(hash,update){let id;try{id=decodeURIComponent(hash.replace(/^#/,''))}catch{return}const target=document.getElementById(id);if(!target)return;const panel=target.closest('.report-panel');if(panel){document.querySelectorAll('.report-panel').forEach(p=>p.classList.toggle('active',p===panel));document.querySelectorAll('.panel-tab').forEach(t=>t.classList.toggle('active',t.dataset.panel===panel.id));}
+document.querySelectorAll('.side-toc a').forEach(a=>a.classList.toggle('active',a.hash===hash));const dir=document.querySelector('.report-phone-directory');if(dir&&innerWidth<=760)dir.open=false;if(update)history.replaceState(null,'',hash);
+requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{const bar=document.querySelector('#report-sticky-topbar')||document.querySelector('.panel-tabs');const offset=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+scrollY-offset-12),behavior:'instant'});});});}
+document.addEventListener('click',e=>{const a=e.target.closest('.side-toc a[href^="#"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();go(a.hash,true)},true);
+window.addEventListener('hashchange',()=>go(location.hash,false));if(location.hash)go(location.hash,false);
+})();
