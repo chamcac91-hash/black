@@ -33242,7 +33242,73 @@
 @media(max-width:1050px){#dual-warrant-report .warrant-report-pair{grid-template-columns:minmax(0,1fr);gap:5px;}}
 @media(max-width:900px){#dual-warrant-report .warrant-report-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:620px){#dual-warrant-report .warrant-report-grid{grid-template-columns:minmax(0,1fr);}}
-</style><style>#thermal-overseas-price .thermal-bids-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:720px){#thermal-overseas-price .thermal-bids-pair{grid-template-columns:minmax(0,1fr)}}</style><style id="public-readonly-style">[data-edit-id],.summary-module [data-id]{outline:none!important;cursor:default!important}.public-bias{font-weight:bold}#save,#export,.steel-edit-toolbar{display:none!important}</style></head>
+</style><style>#thermal-overseas-price .thermal-bids-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:720px){#thermal-overseas-price .thermal-bids-pair{grid-template-columns:minmax(0,1fr)}}</style><style id="public-readonly-style">[data-edit-id],.summary-module [data-id]{outline:none!important;cursor:default!important}.public-bias{font-weight:bold}#save,#export,.steel-edit-toolbar{display:none!important}</style><style id="research-blue-theme">
+:root {
+  --research-ink: #063273;
+  --research-blue: #2f5596;
+  --research-accent: #0071c1;
+  --research-light: #dcedf4;
+  --research-pale: #f4f9fd;
+  --research-line: #ccdfed;
+}
+:is(.side-toc,.sidebar,.toc-sidebar,.report-sidebar,#sidebar,#toc):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *)) {
+  background:var(--research-ink) !important;
+  color:#fff !important;
+  border-color:var(--research-line) !important;
+}
+:is(.side-toc,.sidebar,.toc-sidebar,.report-sidebar,#sidebar,#toc) :is(a,.toc-title,.sidebar-title,h1,h2,h3,h4,summary) {
+  color:#fff !important;
+}
+:is(.side-toc,.sidebar,.toc-sidebar,.report-sidebar,#sidebar,#toc) :is(a,button):is(.active,.selected,[aria-current="true"],[aria-current="page"],[aria-selected="true"],:hover,:focus-visible) {
+  background-color:var(--research-blue) !important;
+  border-color:#a6cdee !important;
+  color:#fff !important;
+}
+:is(h1,h2,.report-title,.main-title,.page-title):not(:where(.side-toc *,.sidebar *,.toc-sidebar *,.report-sidebar *,#sidebar *,#toc *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *,svg *)) {
+  color:var(--research-ink) !important;
+}
+:is(.subpanel,.report-panel,.section-panel,.report-section,.table-scroll,.table-wrap):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  border-color:var(--research-line) !important;
+}
+:is(.subpanel > h3,.report-section > h2,.section-heading,.chapter-heading,.chapter-title,.section-title,.sectionbar):not(:where(.side-toc *,.sidebar *,#sidebar *,#toc *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  background:var(--research-light) !important;
+  border-color:var(--research-accent) !important;
+  color:var(--research-ink) !important;
+}
+:is(.panel-tabs,.report-tabs,.tab-bar,.tabs,.tab-strip) {
+  border-color:var(--research-line) !important;
+}
+:is(.panel-tab,.report-tab,.tab-button,.tab-btn,.tabs > button,.panel-tabs > a,.report-tabs > a):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  background:var(--research-pale) !important;
+  color:var(--research-ink) !important;
+  border-color:var(--research-line) !important;
+}
+:is(.panel-tab,.report-tab,.tab-button,.tab-btn,.tabs > button,.panel-tabs > a,.report-tabs > a):is(.active,.selected,[aria-selected="true"],[aria-current="page"],:focus-visible):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  background:var(--research-blue) !important;
+  color:#fff !important;
+  border-color:var(--research-blue) !important;
+}
+:is(thead th,thead td,.tabletitle,.table-title):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *,.chg-pos,.chg-neg,.up,.down,.positive,.negative)) {
+  background:var(--research-blue) !important;
+  color:#fff !important;
+  border-color:var(--research-line) !important;
+}
+table :is(td,th):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  border-color:var(--research-line);
+}
+table caption:not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  color:var(--research-ink) !important;
+  background-color:var(--research-pale);
+}
+
+.summary-module tbody th.group {
+  background: var(--research-light) !important;
+}
+.summary-module tbody th.item {
+  background: var(--research-pale) !important;
+}
+</style>
+</head>
 <body>
 <div class="layout">
 <nav aria-label="总目录" class="side-toc"><div class="toc-title">煤焦周报总目录</div><details class="report-phone-directory" open=""><summary>本页目录</summary><nav><a class="toc-level-1 toc-group" data-panel="overview" href="#overview">1. 汇总+平衡表</a><a class="toc-level-3" data-panel="overview" href="#summary-jm">1.1.1 焦煤汇总</a><a class="toc-level-3" data-panel="overview" href="#summary-coke">1.1.2 焦炭汇总</a><a class="toc-level-3" data-panel="overview" href="#summary-thermal">1.1.3 动力煤汇总</a><a class="toc-level-3" data-panel="overview" href="#balance-jm">1.2.1 焦煤平衡表</a><a class="toc-level-3" data-panel="overview" href="#balance-coke">1.2.2 焦炭平衡表</a><a class="toc-level-3" data-panel="overview" href="#balance-thermal">1.2.3 动力煤平衡表</a><a class="toc-level-3" data-panel="overview" href="#balance-weekly">1.2.4 周度平衡</a><a class="toc-level-3" data-panel="overview" href="#balance-offbalance-inventory">1.2.5 表外库存</a><a class="toc-level-1 toc-group" data-panel="jm" href="#jm">2. 焦煤</a><a class="toc-level-2" data-panel="jm" href="#jm-warrant">2.1 仓单</a><a class="toc-level-2" data-panel="jm" href="#jm-overseas-heading">2.2 海外煤</a><a class="toc-level-3" data-panel="jm" href="#jm-mm">2.2.1 蒙煤</a><a class="toc-level-3" data-panel="jm" href="#jm-aus">2.2.2 澳煤</a><a class="toc-level-3" data-panel="jm" href="#jm-russia">2.2.3 俄煤</a><a class="toc-level-3" data-panel="jm" href="#jm-canada">2.2.4 加拿大煤</a><a class="toc-level-3" data-panel="jm" href="#jm-seaborne-flow">2.2.5 海煤发运</a><a class="toc-level-3" data-panel="jm" href="#jm-coking-import-monthly">2.2.6 焦煤进口-月度</a><a class="toc-level-2" data-panel="jm" href="#jm-shanxi-heading">2.3 山西煤</a><a class="toc-level-3" data-panel="jm" href="#jm-shanxi-price">2.3.1 山西煤价格及竞拍</a><a class="toc-level-3" data-panel="jm" href="#jm-supply">2.3.2 焦煤供给</a><a class="toc-level-4" data-panel="jm" href="#jm-ms-supply">2.3.2.1 MS供应</a><a class="toc-level-4" data-panel="jm" href="#jm-fw-supply">2.3.2.2 汾渭周度供应</a><a class="toc-level-4" data-panel="jm" href="#jm-fw-shutdown-daily">2.3.2.3 汾渭停产跟踪-日度</a><a class="toc-level-4" data-panel="jm" href="#jm-fw-monthly-supply">2.3.2.4 汾渭月度产量</a><a class="toc-level-3" data-panel="jm" href="#jm-ms-inv">2.3.3 焦煤库存</a><a class="toc-level-4" data-panel="jm" href="#jm-ms-inv">2.3.3.1 MS总库存</a><a class="toc-level-4" data-panel="jm" href="#jm-fw-inv">2.3.3.2 汾渭库存</a><a class="toc-level-4" data-panel="jm" href="#jm-cokeplant-coal-inv">2.3.3.3 焦化厂焦煤库存可用天数</a>
@@ -698132,4 +698198,4 @@ document.querySelectorAll('.side-toc a').forEach(a=>a.classList.toggle('active',
 requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{const bar=document.querySelector('#report-sticky-topbar')||document.querySelector('.panel-tabs');const offset=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+scrollY-offset-12),behavior:'instant'});});});}
 document.addEventListener('click',e=>{const a=e.target.closest('.side-toc a[href^="#"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();go(a.hash,true)},true);
 window.addEventListener('hashchange',()=>go(location.hash,false));if(location.hash)go(location.hash,false);
-})();</script></body></html>
+})();</script><nav aria-label="研究台" style="position:fixed;right:12px;bottom:12px;z-index:10000"><a href="../?v=desk" style="display:block;padding:8px 12px;background:#fff;color:#163d91;border:1px solid #cad8f1;border-radius:6px;font:14px/1.4 system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px #0002">返回研究台</a></nav></body></html>

@@ -1081,4 +1081,4 @@ document.querySelectorAll('.side-toc a').forEach(a=>a.classList.toggle('active',
 requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{const bar=document.querySelector('#report-sticky-topbar')||document.querySelector('.panel-tabs');const offset=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+scrollY-offset-12),behavior:'instant'});});});}
 document.addEventListener('click',e=>{const a=e.target.closest('.side-toc a[href^="#"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();go(a.hash,true)},true);
 window.addEventListener('hashchange',()=>go(location.hash,false));if(location.hash)go(location.hash,false);
-})();</script></body></html>
+})();</script><nav aria-label="研究台" style="position:fixed;right:12px;bottom:12px;z-index:10000"><a href="../?v=desk" style="display:block;padding:8px 12px;background:#fff;color:#163d91;border:1px solid #cad8f1;border-radius:6px;font:14px/1.4 system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px #0002">返回研究台</a></nav></body></html>

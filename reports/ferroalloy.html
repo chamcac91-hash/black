@@ -1,6 +1,72 @@
 <!DOCTYPE html>
 
-<html lang="zh-CN"><head><style>.ferro-summary-full .groupcol{width:8%!important}.ferro-summary-full .itemcol{width:17%!important}.ferro-summary-full .datacol{width:75%!important}</style><style id="public-readonly-style">[data-edit-id],.summary-module [data-id]{outline:none!important;cursor:default!important}.public-bias{font-weight:bold}#save,#export,.steel-edit-toolbar{display:none!important}</style></head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>双硅周报</title><style>
+<html lang="zh-CN"><head><style>.ferro-summary-full .groupcol{width:8%!important}.ferro-summary-full .itemcol{width:17%!important}.ferro-summary-full .datacol{width:75%!important}</style><style id="public-readonly-style">[data-edit-id],.summary-module [data-id]{outline:none!important;cursor:default!important}.public-bias{font-weight:bold}#save,#export,.steel-edit-toolbar{display:none!important}</style><style id="research-blue-theme">
+:root {
+  --research-ink: #063273;
+  --research-blue: #2f5596;
+  --research-accent: #0071c1;
+  --research-light: #dcedf4;
+  --research-pale: #f4f9fd;
+  --research-line: #ccdfed;
+}
+:is(.side-toc,.sidebar,.toc-sidebar,.report-sidebar,#sidebar,#toc):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *)) {
+  background:var(--research-ink) !important;
+  color:#fff !important;
+  border-color:var(--research-line) !important;
+}
+:is(.side-toc,.sidebar,.toc-sidebar,.report-sidebar,#sidebar,#toc) :is(a,.toc-title,.sidebar-title,h1,h2,h3,h4,summary) {
+  color:#fff !important;
+}
+:is(.side-toc,.sidebar,.toc-sidebar,.report-sidebar,#sidebar,#toc) :is(a,button):is(.active,.selected,[aria-current="true"],[aria-current="page"],[aria-selected="true"],:hover,:focus-visible) {
+  background-color:var(--research-blue) !important;
+  border-color:#a6cdee !important;
+  color:#fff !important;
+}
+:is(h1,h2,.report-title,.main-title,.page-title):not(:where(.side-toc *,.sidebar *,.toc-sidebar *,.report-sidebar *,#sidebar *,#toc *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *,svg *)) {
+  color:var(--research-ink) !important;
+}
+:is(.subpanel,.report-panel,.section-panel,.report-section,.table-scroll,.table-wrap):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  border-color:var(--research-line) !important;
+}
+:is(.subpanel > h3,.report-section > h2,.section-heading,.chapter-heading,.chapter-title,.section-title,.sectionbar):not(:where(.side-toc *,.sidebar *,#sidebar *,#toc *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  background:var(--research-light) !important;
+  border-color:var(--research-accent) !important;
+  color:var(--research-ink) !important;
+}
+:is(.panel-tabs,.report-tabs,.tab-bar,.tabs,.tab-strip) {
+  border-color:var(--research-line) !important;
+}
+:is(.panel-tab,.report-tab,.tab-button,.tab-btn,.tabs > button,.panel-tabs > a,.report-tabs > a):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  background:var(--research-pale) !important;
+  color:var(--research-ink) !important;
+  border-color:var(--research-line) !important;
+}
+:is(.panel-tab,.report-tab,.tab-button,.tab-btn,.tabs > button,.panel-tabs > a,.report-tabs > a):is(.active,.selected,[aria-selected="true"],[aria-current="page"],:focus-visible):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  background:var(--research-blue) !important;
+  color:#fff !important;
+  border-color:var(--research-blue) !important;
+}
+:is(thead th,thead td,.tabletitle,.table-title):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *,.chg-pos,.chg-neg,.up,.down,.positive,.negative)) {
+  background:var(--research-blue) !important;
+  color:#fff !important;
+  border-color:var(--research-line) !important;
+}
+table :is(td,th):not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  border-color:var(--research-line);
+}
+table caption:not(:where([class*="chart"] *,[class*="plot"] *,figure *,.chart-card *,.price-chart *,.steel-chart *,.chart-container *,.chart-wrap *)) {
+  color:var(--research-ink) !important;
+  background-color:var(--research-pale);
+}
+
+.summary-module tbody th.group {
+  background: var(--research-light) !important;
+}
+.summary-module tbody th.item {
+  background: var(--research-pale) !important;
+}
+</style>
+</head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>双硅周报</title><style>
 
 
 
@@ -2634,4 +2700,4 @@ document.querySelectorAll('.side-toc a').forEach(a=>a.classList.toggle('active',
 requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{const bar=document.querySelector('#report-sticky-topbar')||document.querySelector('.panel-tabs');const offset=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+scrollY-offset-12),behavior:'instant'});});});}
 document.addEventListener('click',e=>{const a=e.target.closest('.side-toc a[href^="#"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();go(a.hash,true)},true);
 window.addEventListener('hashchange',()=>go(location.hash,false));if(location.hash)go(location.hash,false);
-})();</script></body></html>
+})();</script><nav aria-label="研究台" style="position:fixed;right:12px;bottom:12px;z-index:10000"><a href="../?v=desk" style="display:block;padding:8px 12px;background:#fff;color:#163d91;border:1px solid #cad8f1;border-radius:6px;font:14px/1.4 system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px #0002">返回研究台</a></nav></body></html>
