@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>黑色周报研究台</title>
+<title>总研究台</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#152842;font:16px/1.5 system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:24px}h1{color:#163d91;font-size:27px;margin:0 0 24px}section{margin:0 0 28px}h2{font-size:21px;color:#163d91;margin:0 0 12px}h3{font-size:17px;margin:16px 0 10px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{display:grid;gap:7px;padding:17px;border:1px solid #d4dff2;border-radius:9px;background:#f5f8fd;color:#163d91;text-decoration:none}.card span{font-size:13px;color:#47586b}form{max-width:440px}label{display:block;margin-bottom:7px}input,button{font:inherit;padding:9px 12px;border-radius:6px}input{border:1px solid #9daec7;max-width:100%}button{background:#214bdf;color:#fff;border:1px solid #214bdf;cursor:pointer}#status{color:#a32626}@media(max-width:750px){main{padding:16px}.grid{grid-template-columns:1fr}}
-</style></head><body><main><h1>黑色周报研究台</h1>
+</style></head><body><main><h1>总研究台</h1>
 <form id="gate"><label for="access">访问密码</label><input id="access" type="password" required autocomplete="off"> <button type="submit">打开目录</button><p id="status" role="status"></p></form>
 <div id="catalog" hidden></div>
 <script>
@@ -32,6 +32,11 @@ gate.addEventListener('submit',async event=>{
   const key=await subtle.deriveKey({name:'PBKDF2',salt:bytes('vQj0Cxx/wq604o64ZnxTOQ=='),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
   const clear=await subtle.decrypt({name:'AES-GCM',iv:bytes('wrOMGYVN7SF9N7We')},key,bytes('tVnXLe/1Yd2Bi8/XhYckFIG7rvyuNJMhRlD9VUP0+I0CFgfrTgrm9d4tF4JEJE0SuFCn11zo9uguhand7iD1/h8cOCJQZqFregeMePPZOW2pT81DG8mlEpGkY20wSU3LbA4xp0Y4Vn8a/Q30IdgjDGPOm5VxJjAslBeOLWg4nbBP9YgoGNtPc83axf8b+pfvolg2kKZUd3kqfYt/X/S0JZxtqiRvckC2AbNeA+J2MbdhgcejwZM4/7V2EGYJun2ElfZ1JdRSqa0jagUPN+C6A6ADO3+Jnqpu230VdHuUVZBXr55S0vxF9O5aK+DhjESdK4f+dxMIG/8f+gkaeplTo4KoYUCB9O9EY8ABTimwwGqpYIwSaOjpwMLW2ObgFWZajfWnQ8WA0L+tOE5E0/xOkNFLbXX2KkEOKyLBbEgSIQHLgpKl5cKDPFLeKzaXdLhjDOuGiSItlaaFNysCweegWvR+iGDVJqU1eIGjiRszxIA+/833Y3IYOHmSQRiwuD1zWSgvxZqNUnm4Q1eaGpgCvSLO+40O73rHON9KabSeEpI6xCsY6pOabLjQoONqu36d6iEvb8hgFbUhSN+7zUOm7t2K3AGl/vaLf2pNLx57iL+gWhIG+Rrs6y2kGtg4YJNUbtc+KHe31SEsp5a+cKDfU5xPZ+5sSFxor+hYlpkGF/lkDtnNInhIrmE3r6NhcHNCCyskNAyWm1f/N03pgmWipWVA6mXuJncuBLNffrKr1khp+0z0ja5JZRidBp+GaXBVV1bjAVNk6r33/bIvABJpnZ2ln5L7Vxi3EntlHmyHtNRHNaWNWtuu1ZFlgTte8VwiBtDmw6KcZ1o94udYyuIOYxt2X4EFXi9VfZiGWdwMVWo1PcNYU7iCisorwYmd75Axh+hZSvQrSsn10JEUwOvO8ddEjKG48T4yDqUmYXjHrqPEz3BA1rHB+Sx0PUSUG1qKWIDJTVWIQ1VQ5hJcbtzucYV0aAir5OyIL80q1knBBGakI6Q4I/XRBH6AqV2UVLyVip1hS8B/4oKw7tFDhw6d0zfvk7vZVmv22zfQugARAu2cL6fWMdsU2OsbA42c5DsH6n461wy5ZyBPCOxhtFFpiOFv6Oj5ml0SsDCGSIISPaOVju8Dke8UliaOAQIFg1yvDSayZqgTaEs3QLDhQOnYeEbtgHOnUPGJgMJ4DplsF7J5htN6XqHQYF04jOMpkfaqxA3TjwXOiDqyPL+RpRj/F76GQJH702W+P7AWdBeq1Gv+RrvR5mthyPTTilDzNKqyafXuVpiTaZ3D9IwvsYg1QL+Kbcj8RGnCO/D0xpMNJsEyj8IbcJ/ULiov24wBojpEUQnoq2a382Rztp//n81AzVZ9u1BKB8ObyhRYJjR5rPk6QH4DnOJrMnI6BUwAd4fx7p+JWz9WGNjkCNcwtH3gF5jbnoQJ5hKir3Q0xsm6axSAGEplURlieJu2zTJR5OMygAO1WxcaUdV/bRr3GagEDwHX0OgLElQTx3kLGdo1tsPfi4PQiiY9b0QHAxaYFusV9P5rZQGTIYIuiOumNszK'));
   catalog.innerHTML=new TextDecoder().decode(clear);
+  for (const link of catalog.querySelectorAll('a')) {
+   const url=new URL(link.href);
+   url.searchParams.set('v','research');
+   link.href=url.href;
+  }
   catalog.hidden=false;
   gate.reset();
   gate.hidden=true;
