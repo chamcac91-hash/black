@@ -78,6 +78,9 @@ body{margin:0;background:#fff;color:#171717;font:16px/1.55 var(--font)}
 .toc-toggle{display:none}
 main{min-width:0;padding:0 24px 30px}
 header{padding:16px 0 10px;border-bottom:1px solid var(--line)}
+.research-desk-return{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;margin:0 0 10px;background:#b91c2c;color:#fff;border-radius:6px;font:600 14px/1.35 system-ui,sans-serif;text-decoration:none}
+.research-desk-return:hover{background:#991b2b}
+.research-desk-return:focus-visible{outline:2px solid #991b2b;outline-offset:2px}
 h1{color:var(--ink);font-size:28px;line-height:1.25;margin:0 0 4px}
 h2{color:var(--ink);font-size:22px;margin:0}
 h3{margin:0;font-size:17px}p{margin:4px 0}
@@ -172,7 +175,11 @@ canvas{display:block;width:100%;height:220px}
   <nav id="nav" aria-label="总目录"></nav>
 </aside>
 <main>
-  <header><h1>汽车行业面板</h1><p class="muted" id="report-period"></p></header>
+  <header>
+    <a class="research-desk-return" href="https://chamcac91-hash.github.io/black/">← 返回总研究台</a>
+    <h1>汽车行业面板</h1>
+    <p class="muted" id="report-period"></p>
+  </header>
   <nav class="panel-tabs" id="tabs" aria-label="章节切换"></nav>
   <section class="report-panel" id="overview">
     <h2 class="section-heading">汇总与行业要闻</h2>
