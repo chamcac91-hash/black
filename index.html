@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#152842;font:16px/1.5 system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:24px}h1{color:#163d91;font-size:27px;margin:0 0 24px}section{margin:0 0 28px}h2{font-size:21px;color:#163d91;margin:0 0 12px}h3{font-size:17px;margin:16px 0 10px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{display:grid;gap:7px;padding:17px;border:1px solid #d4dff2;border-radius:9px;background:#f5f8fd;color:#163d91;text-decoration:none}.card span{font-size:13px;color:#47586b}form{max-width:440px}label{display:block;margin-bottom:7px}input,button{font:inherit;padding:9px 12px;border-radius:6px}input{border:1px solid #9daec7;max-width:100%}button{background:#214bdf;color:#fff;border:1px solid #214bdf;cursor:pointer}#status{color:#a32626}@media(max-width:750px){main{padding:16px}.grid{grid-template-columns:1fr}}
 </style></head><body><main><h1>总研究台</h1>
-<form id="gate"><label for="access">访问密码</label><input id="access" type="password" required autocomplete="off"> <button type="submit">打开目录</button><p id="status" role="status"></p></form>
+<form id="gate"><label for="access">访问密码</label><input id="access" type="password" required autocomplete="off"> <button type="submit">打开目录</button><p id="status" role="status"></p><div class="wechat-contact" style="margin-top:24px"><p style="margin:0 0 8px">如有需要请加微信联系</p><img src="assets/wechat-contact.jpg" width="888" height="1134" alt="微信联系二维码" style="display:block;width:300px;max-width:100%;height:auto;border:1px solid #d4dff2;border-radius:8px"></div></form>
 <div id="catalog" hidden></div>
 <script>
 const gate=document.querySelector('#gate');
